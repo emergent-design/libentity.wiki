@@ -10,3 +10,5 @@ Since they are static there is no parser base class to derive from, but if these
 The ```to``` function must stringify an object tree. The ```pretty``` flag will enable pretty printing where appropriate and the ```depth``` parameter is used to keep track of indentation depth when pretty printing.
 
 The ```from``` function must parse a string into an object tree.
+
+Take a look at the existing parsers to see how they work with the ```tree``` structure.
