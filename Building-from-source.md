@@ -3,7 +3,7 @@ Prerequisites
 
 You will require a working build chain that must include at the very least:
 * make
-* g++ >= 4.7
+* gcc >= 4.7
 
 You will also need to install [premake4](http://industriousone.com/premake) which is not up to date in the standard repositories but there are a [couple](https://launchpad.net/~codegear/+archive/release) of Ubuntu [PPAs](https://launchpad.net/~pasgui/+archive/ppa/) available. We use premake to generate makefiles on our build server and [codelite](http://codelite.org/) project files for development on our local machines.
 
