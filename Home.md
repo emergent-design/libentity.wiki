@@ -12,16 +12,15 @@ Build: -std=c++11
 Link:  -lentity
 ```
 
-Contents
---------
-
-### Using libentity
+Using libentity
+---------------
 
 * [[Entity]]
 * [[Tree]]
 * [[Parsers]]
 
-### Miscellaneous
+Miscellaneous
+-------------
 
 * [[Building from source]]
 * [[Implementing a parser]]
