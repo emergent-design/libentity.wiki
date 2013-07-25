@@ -1,6 +1,3 @@
-Introduction
-------------
-
 Getting started with libentity is straightforward once the library and header files have been installed. 
 
 To reference the headers in your code
