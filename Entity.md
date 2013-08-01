@@ -24,6 +24,24 @@ struct Simple : entity
 
 The ```map``` helper function takes a string name which will be used when emitting/parsing that value, this does not have to be the same name as the member variable itself which is useful for handling differences in objects that originated elsewhere.
 
+There is also a macro named ```automap``` that will use the name of the parameter as the mapping key. In this case avoid the use of ```this->```.
+
+```cpp
+struct Simple : entity
+{
+	string name;
+	bool flag;
+	int integer;
+
+	void create_map()
+	{
+		automap(name);
+		automap(flag);
+		automap(integer);
+	}
+};
+```
+
 
 Collections
 -----------
