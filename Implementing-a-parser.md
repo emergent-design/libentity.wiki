@@ -1,7 +1,7 @@
 A parser in libentity is simply a class that contains two public functions:
 
 ```cpp
-static std::string to(tree &item, bool pretty, int depth = 0);
+static std::string to(const tree &item, bool pretty, int depth = 0);
 static tree from(const std::string &text);
 ```
 
