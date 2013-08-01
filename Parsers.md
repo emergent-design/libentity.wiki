@@ -27,6 +27,8 @@ simple.flag	= true;
 simple.integer	= 42;
 ```
 
+---
+
 JSON
 ----
 
@@ -50,6 +52,7 @@ will produce
 simple.from<json>(serialisedString);
 ```
 
+---
 
 BSON
 ----
@@ -59,10 +62,10 @@ Prerequisite: ```#include<entity/bson.h>```
 ### Serialisation
 
 ```cpp
-cout << simple.to<bson>() << endl;
+simple.to<bson>();
 ```
 
-will produce
+will produce a binary string containing
 
 ```
 0x26 0x00 0x00 0x00 0x08 0x66 0x6c 0x61 0x67 0x00 0x01 0x10 0x69 0x6e 0x74 0x00
@@ -76,6 +79,7 @@ will produce
 simple.from<bson>(serialisedString);
 ```
 
+---
 
 XML
 ---
@@ -100,6 +104,7 @@ will produce
 simple.from<xml>(serialisedString);
 ```
 
+---
 
 Pretty printing
 ---------------
