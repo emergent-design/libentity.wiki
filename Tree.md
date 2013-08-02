@@ -12,12 +12,12 @@ A tree is populated using the ```set``` function.
 
 ```cpp
 auto t = tree()
-	.set("string", "string value")
-	.set("integer", 42)
-	.set("floating", 3.14)
-	.set("boolean", true)
-	.set("array", vector<int> { 1, 2, 3 })
-	.set("tree", tree().set("name", "child"));
+    .set("string", "string value")
+    .set("integer", 42)
+    .set("floating", 3.14)
+    .set("boolean", true)
+    .set("array", vector<int> { 1, 2, 3 })
+    .set("tree", tree().set("name", "child"));
 ```
 
 There are overloads that support all of the basic types described [in the readme](https://github.com/emergent-design/libentity#mapped-types), with the exception that a child object is simply represented by another tree.
@@ -72,5 +72,4 @@ std::map<string, int> dictionary = t.map<int>("name");
 ```
 
 If a property of that name does not exist or is not an object then an empty map will be returned. The map will only be populated with values that match the requested type.
-
 
