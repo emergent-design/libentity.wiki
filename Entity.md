@@ -15,14 +15,14 @@ struct Simple : entity
 
     mapping map()
     {
-        return mapping() << ref(name) << ref(flag) << ref(integer);
+        return mapping() << eref(name) << eref(flag) << eref(integer);
     }
 };
 ```
 
-The ```ref``` helper macro expands to create a ```mapping::reference``` where the name is 
+The ```eref``` helper macro expands to create a ```mapping::reference``` where the name is 
 that of the parameter being referenced. If you need to deserialise objects that originated
-elsewhere then you can specify a custom name where required: ```ref("int", integer)```.
+elsewhere then you can specify a custom name where required: ```eref("int", integer)```.
 
 Since the automatic naming is based on a macro avoid the use of ```this->``` otherwise it
 will become part of the name.
@@ -43,7 +43,7 @@ struct Collection : entity
 
     mapping map()
     {
-        return mapping() << ref(strings) << ref(doubles) << ref(binary) << ref(dictionary);
+        return mapping() << eref(strings) << eref(doubles) << eref(binary) << eref(dictionary);
     }
 };
 ```
@@ -65,7 +65,7 @@ struct Complex : entity
 
     mapping map()
     {
-        return mapping() << ref(entities) << ref(collection) << ref(simple);
+        return mapping() << eref(entities) << eref(collection) << eref(simple);
     }
 };
 ```
@@ -84,7 +84,7 @@ struct Base : entity
 
     mapping map()
     {
-        return mapping() << ref(name);
+        return mapping() << eref(name);
     }
 };
 
@@ -95,7 +95,7 @@ struct Derived : Base
 
     mapping map()
     {
-        return Base::map() << ref(flag) << ref(integer);
+        return Base::map() << eref(flag) << eref(integer);
     }
 };
 ```
