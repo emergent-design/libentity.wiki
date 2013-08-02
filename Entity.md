@@ -1,46 +1,31 @@
 Entity is an abstract base class from which you derive any classes or structures that you wish to serialise/deserialise. 
 
 
-Create map
-----------
+Map
+----
 
-Any class/struct that is derived from entity must implement the ```create_map``` function, for example
-
-```cpp
-struct Simple : entity
-{
-	string name;
-	bool flag;
-	int integer;
-
-	void create_map()
-	{
-		map("name", this->name);
-		map("flag", this->flag);
-		map("integer", this->integer);
-	}
-};
-```
-
-The ```map``` helper function takes a string name which will be used when emitting/parsing that value, this does not have to be the same name as the member variable itself which is useful for handling differences in objects that originated elsewhere.
-
-There is also a macro named ```automap``` that will use the name of the parameter as the mapping key. In this case avoid the use of ```this->```.
+Any class/struct that is derived from entity must implement the ```map``` function, for example
 
 ```cpp
 struct Simple : entity
 {
-	string name;
-	bool flag;
-	int integer;
+    string name;
+    bool flag;
+    int integer;
 
-	void create_map()
-	{
-		automap(name);
-		automap(flag);
-		automap(integer);
-	}
+    mapping map()
+    {
+        return mapping() << ref(name) << ref(flag) << ref(integer);
+    }
 };
 ```
+
+The ```ref``` helper macro expands to create a ```mapping::reference``` where the name is 
+that of the parameter being referenced. If you need to deserialise objects that originated
+elsewhere then you can specify a custom name where required: ```ref("int", integer)```.
+
+Since the automatic naming is based on a macro avoid the use of ```this->``` otherwise it
+will become part of the name.
 
 
 Collections
@@ -51,22 +36,19 @@ Entities can contain collections but they have to be in the form ```std::vector<
 ```cpp
 struct Collection : entity
 {
-	std::vector<string> strings;
-	std::vector<double> doubles;
-	std::vector<byte> binary;
-	std::map<string, string> dictionary;
+    std::vector<string> strings;
+    std::vector<double> doubles;
+    std::vector<byte> binary;
+    std::map<string, string> dictionary;
 
-	void create_map()
-	{
-		map("strings", this->strings);
-		map("doubles", this->doubles);
-		map("binary", this->binary);
-		map("dictionary", this->dictionary);
-	}
+    mapping map()
+    {
+        return mapping() << ref(strings) << ref(doubles) << ref(binary) << ref(dictionary);
+    }
 };
 ```
 
-The above example should be fairly self-explanatory except there is a special case: ```std::vector<byte>``` will be serialised to or deserialised from a string using base64. Note: ```byte``` is a typedef for ```unsigned char``` that is included in the libentity headers.
+The above example should be fairly self-explanatory except there is a special case: ```std::vector<byte>``` will be serialised to or deserialised from base64 in situations where the parser format does not support binary (e.g., JSON). Note: ```byte``` is a typedef for ```unsigned char``` that is included in the libentity headers.
 
 
 Complex objects
@@ -77,15 +59,43 @@ Complex object trees will be mapped automatically as long as each class or struc
 ```cpp
 struct Complex : entity
 {
-	std::vector<Simple> entities;
-	Collection collection;
-	Simple simple;
+    std::vector<Simple> entities;
+    Collection collection;
+    Simple simple;
 
-	void create_map()
-	{
-		map("entities", this->entities);
-		map("collection", this->collection);
-		map("simple", this->simple);
-	}
+    mapping map()
+    {
+        return mapping() << ref(entities) << ref(collection) << ref(simple);
+    }
+};
+```
+
+
+Inheritance
+-----------
+
+An entity can derive from another entity as long as the ```map``` function is overridden
+properly.
+
+```cpp
+struct Base : entity
+{
+    string name;
+
+    mapping map()
+    {
+        return mapping() << ref(name);
+    }
+};
+
+struct Derived : Base
+{
+    bool flag;
+    int integer;
+
+    mapping map()
+    {
+        return Base::map() << ref(flag) << ref(integer);
+    }
 };
 ```
