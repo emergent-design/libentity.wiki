@@ -5,16 +5,14 @@ The following examples will make use of this structure:
 ```cpp
 struct Simple : entity
 {
-	string name;
-	bool flag;
-	int integer;
+    string name;
+    bool flag;
+    int integer;
 
-	void create_map()
-	{
-		map("name", this->name);
-		map("flag", this->flag);
-		map("integer", this->integer);
-	}
+    mapping map()
+    {
+        return mapping() << eref(name) << eref(flag) << eref(integer);
+    }
 };
 ```
 
