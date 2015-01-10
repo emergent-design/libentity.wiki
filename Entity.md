@@ -1,10 +1,10 @@
 Entity is an abstract base class from which you derive any classes or structures that you wish to serialise/deserialise. 
 
 
-Map
-----
+Describe
+--------
 
-Any class/struct that is derived from entity must implement the ```map``` function, for example
+Any class/struct that is derived from entity must implement the ```describe``` function, for example
 
 ```cpp
 struct Simple : entity
@@ -13,14 +13,14 @@ struct Simple : entity
     bool flag;
     int integer;
 
-    mapping map()
+    mapping describe()
     {
-        return mapping() << eref(name) << eref(flag) << eref(integer);
+        return { eref(name), eref(flag), eref(integer) };
     }
 };
 ```
 
-The ```eref``` helper macro expands to create a ```mapping::reference``` where the name is 
+The ```eref``` helper macro expands to create a mapping entry where the name is 
 that of the parameter being referenced. If you need to deserialise objects that originated
 elsewhere then you can specify a custom name where required: ```eref("int", integer)```.
 
@@ -41,9 +41,9 @@ struct Collection : entity
     std::vector<byte> binary;
     std::map<string, string> dictionary;
 
-    mapping map()
+    mapping describe()
     {
-        return mapping() << eref(strings) << eref(doubles) << eref(binary) << eref(dictionary);
+        return { eref(strings), eref(doubles), eref(binary), eref(dictionary) };
     }
 };
 ```
@@ -63,9 +63,9 @@ struct Complex : entity
     Collection collection;
     Simple simple;
 
-    mapping map()
+    mapping describe()
     {
-        return mapping() << eref(entities) << eref(collection) << eref(simple);
+        return { eref(entities), eref(collection), eref(simple) };
     }
 };
 ```
@@ -74,7 +74,7 @@ struct Complex : entity
 Inheritance
 -----------
 
-An entity can derive from another entity as long as the ```map``` function is overridden
+An entity can derive from another entity as long as the ```describe``` function is overridden
 properly.
 
 ```cpp
@@ -82,9 +82,9 @@ struct Base : entity
 {
     string name;
 
-    mapping map()
+    mapping describe()
     {
-        return mapping() << eref(name);
+        return { eref(name) };
     }
 };
 
@@ -93,9 +93,9 @@ struct Derived : Base
     bool flag;
     int integer;
 
-    mapping map()
+    mapping describe()
     {
-        return Base::map() << eref(flag) << eref(integer);
+        return { eref(name), eref(flag), eref(integer) };
     }
 };
 ```
