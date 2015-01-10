@@ -6,9 +6,9 @@ To reference the headers in your code
 #include <entity/entity.hpp>
 ```
 
-Required build option:
+Required build option (clang/g++):
 ```
-Build: -std=c++11
+-std=c++11
 ```
 
 Using libentity
