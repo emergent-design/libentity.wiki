@@ -1,15 +1,14 @@
-Getting started with libentity is straightforward once the library and header files have been installed. 
+Getting started with libentity is straightforward once the header files are available. 
 
 To reference the headers in your code
 
 ```cpp
-#include <entity/entity.h>
+#include <entity/entity.hpp>
 ```
 
-Required build and linker options:
+Required build option:
 ```
 Build: -std=c++11
-Link:  -lentity
 ```
 
 Using libentity
@@ -17,10 +16,5 @@ Using libentity
 
 * [[Entity]]
 * [[Tree]]
-* [[Parsers]]
-
-Miscellaneous
--------------
-
-* [[Building from source]]
-* [[Implementing a parser]]
+* [[Codecs]]
+* [[Query]]
