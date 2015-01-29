@@ -1,14 +1,11 @@
-Tree provides a simple object tree representation where the values are stored in a property map with string names. The supported value types match those found in JSON: string, number, boolean, array, object and null.
+Tree provides a simple object tree representation where the values are stored in a property map with string names. The supported value types match those found in JSON: string, number, boolean, array, object, null, and also include a special case for binary data (`vector<byte>`).
 
-This tree structure is easy to traverse and populate which simplifies the task of implementing emitters and parsers. [[Entity]] works by mapping to/from a tree which in turn can be serialised/deserialised by a parser.
-
-Although implementing your objects by deriving them from entity is the recommended method, you can work with trees directly as documented here.
-
+This tree structure is easy to traverse and can be serialised/deserialised in a similar way to entities. It can be particular useful if you need to encode or decode some data but do not want to create an entity type specifically for the task.
 
 Populating a tree
 -----------------
 
-A tree is populated using the ```set``` function.
+A tree can be populated using the fluent ```set``` function,
 
 ```cpp
 auto t = tree()
@@ -16,60 +13,71 @@ auto t = tree()
     .set("integer", 42)
     .set("floating", 3.14)
     .set("boolean", true)
-    .set("array", vector<int> { 1, 2, 3 })
+    .set("array", vector<tree> { 1, 2, 3 })
     .set("tree", tree().set("name", "child"));
 ```
 
-There are overloads that support all of the basic types described [in the readme](https://github.com/emergent-design/libentity#mapped-types), with the exception that a child object is simply represented by another tree.
+or via an initialiser list.
+
+```cpp
+tree t = {
+    { "string", "string value" },
+    { "integer", 42 },
+    { "floating", 3.14 },
+    { "boolean", true },
+    { "array", vector<tree> { 1, 2, 3 }},
+    { "tree", {
+        { "name", "child" }
+    }}
+};
+```
 
 
 Reading from a tree
 -------------------
 
-Assuming that you know what properties are available in a given tree, they can be accessed with calls to the ```get``` function. If you do not know what properties are available then the property map is a publicly visible member inside the tree (check the source to see how it works).
-
-### Reading a simple value
+Leaf nodes of the tree are actually tree structures themselves. The tree structure contains helper functions to retrieve the leaf value as an expected type. Using the example tree from above, the following simple values can be read:
 
 ```cpp
-value = t.get<string>("name");			// Implicit default
-value = t.get("name", string("default value"));	// Explicit default
-
-value = t.get<int>("name");	// Implicit default
-value = t.get("name", 42);	// Explicit default
-
-value = t.get<double>("name");	// Implicit default
-value = t.get("name", 42.0);	// Explicit default
-
-value = t.get<bool>("name");	// Implicit default
-value = t.get("name", true);	// Explicit default
+string value = t["string"].as_string();
+long value   = t["integer"].as_long();
+double value = t["floating"].as_double();
+bool value   = t["boolean"].as_bool();
 ```
 
-If a property of that name does not exist or is of the incorrect type then the default value will be returned.
+Each of these will attempt to convert the value where appropriate and if not possible will return the default value for the requested type. Each of the `as_` functions also accepts a default value which will be used if necessary.
+
+### Reading an array
+
+```cpp
+vector<tree> value = t["array"].as_array();
+```
+
+This will return an empty vector if the node type was not array.
+
 
 ### Reading an object
 
 A child object is simply another tree.
 
 ```cpp
-child = t.get("name");
+tree child  = t["tree"];
+string name = t["tree"]["name"].as_string();
 ```
 
 If a property of that name does not exist or is not an object then an empty tree will be returned.
 
-### Reading an array
+
+### Iterating over a tree
+
+The children of a tree are publicly available in a `std::map<string, tree>` and can be iterated over or recursively walked.
 
 ```cpp
-std::vector<int> values		= t.array<int>("name");
-std::vector<tree> children	= t.array<tree>("name");
+if (t.get_type() == tree::Type::Object)
+{
+    for (auto &i : t.children)
+    {
+        cout << i.first << ": " << i.second.as_string() << endl;
+    }
+}
 ```
-
-If a property of that name does not exist or is not an array then an empty vector will be returned. The vector will only be populated with values that match the requested type.
-
-### Reading a dictionary
-
-```cpp
-std::map<string, int> dictionary = t.map<int>("name");
-```
-
-If a property of that name does not exist or is not an object then an empty map will be returned. The map will only be populated with values that match the requested type.
-
