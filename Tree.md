@@ -70,7 +70,7 @@ If a property of that name does not exist or is not an object then an empty tree
 
 ### Iterating over a tree
 
-The children of a tree are publicly available in a `std::map<string, tree>` and can be iterated over or recursively walked.
+The children of a tree are publicly available in a `std::map<string, tree>` and can be iterated over.
 
 ```cpp
 if (t.get_type() == tree::Type::Object)
