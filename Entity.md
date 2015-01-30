@@ -1,4 +1,4 @@
-Entity is an abstract base class from which you derive any classes or structures that you wish to serialise/deserialise. 
+Entity is an abstract base class from which you derive any classes or structures that you wish to [serialise/deserialise](Codecs#entities). 
 
 
 Describe
