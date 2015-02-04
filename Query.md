@@ -33,7 +33,7 @@ amet dolor ipsum lorem sit
 ```
 
 Complete Example
-------------
+----------------
 
 ```cpp
 #include <iostream>
@@ -71,8 +71,53 @@ int main(int argc, char *argv[])
     return 0;
 }
 ```
+which will produce
+```
+a, 42
+c, 64
+```
 
 As you can see, the query object provides iterators making it suitable for range-based for loops. It also uses a deferred execution model, meaning that the results of the query are not determined until necessary. This would usually be during iteration, conversion to a container type or by invoking a query method that generates a final result (such as the call to `aggregate(...)` in the introduction example).
 
-The following is the list of functions supported by the query interface. Each one uses the `vector<Simple> objects` or the `vector<string> strings` defined above.
+The following is the list of functions supported by the query interface. The template type `T` is that of the current instance of query object. The `vector<Simple>` and the `vector<string>` defined above are used in any examples.
 
+### Aggregate
+
+```cpp
+T aggregate(std::function<const T(const T&, const T&)> accumulator)
+template <class U> U aggregate(const U seed, std::function<const U(const U&, const T&)> accumulator)
+template <class U, class V> V aggregate(const U seed, std::function<const U(const U&, const T&)> accumulator, std::function<const V(const U&)> selector)
+```
+
+### All
+### Any
+### Average
+### Concat
+### Contains
+### Count
+### Default If Empty
+### Distinct
+### Element At
+### Element At Or Default
+### Except
+### First
+### First Or Default
+### Last
+### Last Or Default
+### Max
+### Min
+### Order By
+### Reverse
+### Select
+### Sequence Equal
+### Single
+### Single Or Default
+### Skip
+### Skip While
+### Sum
+### Take
+### Take While
+### Then By
+### To Container
+### Where
+### Zip
