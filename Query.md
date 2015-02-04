@@ -79,6 +79,10 @@ c, 64
 
 As you can see, the query object provides iterators making it suitable for range-based for loops. It also uses a deferred execution model, meaning that the results of the query are not determined until necessary. This would usually be during iteration, conversion to a container type or by invoking a query method that generates a final result (such as the call to `aggregate(...)` in the introduction example).
 
+
+Reference
+---------
+
 The following is the list of functions supported by the query interface. The template type `T` is that of the current instance of query object. The `vector<Simple>` and the `vector<string>` defined above are used in any examples.
 
 ### Aggregate
