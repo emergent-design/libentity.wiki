@@ -1,22 +1,17 @@
-Entity is an abstract base class from which you derive any classes or structures that you wish to [serialise/deserialise](Codecs#entities). 
+Any struct or class can be a serialisable entity by simply implementing the ```ent::mapping ent_describe()``` function. 
+This is simplified by using the ```emap()``` macro as shown below.
 
-
-Describe
---------
-
-Any class/struct that is derived from entity must implement the ```describe``` function, for example
+Describing the entity
+---------------------
 
 ```cpp
-struct Simple : entity
+struct Simple
 {
     string name;
     bool flag;
     int integer;
 
-    mapping describe()
-    {
-        return { eref(name), eref(flag), eref(integer) };
-    }
+    emap(eref(name), eref(flag), eref(integer))
 };
 ```
 
@@ -31,42 +26,36 @@ will become part of the name.
 Collections
 -----------
 
-Entities can contain collections but they have to be in the form ```std::vector<T>``` or ```std::map<string,T>``` where ```T``` is a supported type. 
+Entities can contain collections but they have to be in the form ```std::vector<T>``` or ```std::map<string, T>``` where ```T``` is a supported type. 
 
 ```cpp
-struct Collection : entity
+struct Collection
 {
     std::vector<string> strings;
     std::vector<double> doubles;
-    std::vector<byte> binary;
+    std::vector<uint8_t> binary;
     std::map<string, string> dictionary;
 
-    mapping describe()
-    {
-        return { eref(strings), eref(doubles), eref(binary), eref(dictionary) };
-    }
+    emap(eref(strings), eref(doubles), eref(binary), eref(dictionary))
 };
 ```
 
-The above example should be fairly self-explanatory except there is a special case: ```std::vector<byte>``` will be serialised to or deserialised from base64 in situations where the parser format does not support binary (e.g., JSON). Note: ```byte``` is a typedef for ```unsigned char``` that is included in the libentity headers.
+The above example should be fairly self-explanatory except there is a special case: ```std::vector<uint8_t>``` will be serialised to or deserialised from base64 in situations where the parser format does not support binary (e.g., JSON).
 
 
 Complex objects
 ---------------
 
-Complex object trees will be mapped automatically as long as each class or structure in that tree is derived from entity.
+Complex object trees will be mapped automatically as long as each class or structure in that tree implements a public description function via ```emap()```.
 
 ```cpp
-struct Complex : entity
+struct Complex
 {
     std::vector<Simple> entities;
     Collection collection;
     Simple simple;
 
-    mapping describe()
-    {
-        return { eref(entities), eref(collection), eref(simple) };
-    }
+    emap(eref(entities), eref(collection), eref(simple))
 };
 ```
 
@@ -74,18 +63,14 @@ struct Complex : entity
 Inheritance
 -----------
 
-An entity can derive from another entity as long as the ```describe``` function is overridden
-properly.
+An entity can derive from another entity but it must provide a description that includes all properties or else use the helper ```emerge()``` macro to merge with the description of the base class as shown in the following example.
 
 ```cpp
-struct Base : entity
+struct Base
 {
     string name;
 
-    mapping describe()
-    {
-        return { eref(name) };
-    }
+    emap(eref(name))
 };
 
 struct Derived : Base
@@ -93,9 +78,6 @@ struct Derived : Base
     bool flag;
     int integer;
 
-    mapping describe()
-    {
-        return { eref(name), eref(flag), eref(integer) };
-    }
+    emerge(Base, eref(flag), eref(integer))
 };
 ```
