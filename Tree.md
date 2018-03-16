@@ -1,4 +1,4 @@
-Tree provides a simple object tree representation where the values are stored in a property map with string names. The supported value types match those found in JSON: string, number, boolean, array, object, null, and also include a special case for binary data (`vector<byte>`).
+Tree provides a simple object tree representation where the values are stored in a property map with string names. The supported value types match those found in JSON: string, number, boolean, array, object, null, and also include a special case for binary data (`vector<uint8_t>`).
 
 This tree structure is easy to traverse and can be [serialised/deserialised](Codecs#trees) in a similar way to entities. It can be particular useful if you need to encode or decode some data but do not want to create an entity type specifically for the task.
 
