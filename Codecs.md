@@ -5,12 +5,12 @@ Example prerequisite: `#include <entity/json.hpp>`
 
 ## Entities
 
-An example of entity serialisation/deserialisation using the `json` codec and the [`Simple` entity](Entity#describe).
+An example of entity serialisation/deserialisation using the `json` codec and the [`Simple` entity](Entity#describing-the-entity).
 
 ```cpp
-auto simple = entity::decode<json, Simple>(JSON_STRING);
+auto simple = ent::decode<json, Simple>(JSON_STRING);
 
-cout << entity::encode<json>(simple) << endl;
+cout << ent::encode<json>(simple) << endl;
 ```
 
 ## Trees
@@ -18,9 +18,9 @@ cout << entity::encode<json>(simple) << endl;
 An example of tree serialisation/deserialisation using the `json` codec.
 
 ```cpp
-auto t = tree::decode<json>(JSON_STRING);
+auto t = ent::decode<json>(JSON_STRING);
 
-cout << tree::encode<json>(t) << endl;
+cout << ent::encode<json>(t) << endl;
 ```
 
 # Available codecs
