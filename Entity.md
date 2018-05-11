@@ -2,7 +2,7 @@ Any struct or class can be a serialisable entity by simply implementing the ```e
 This is simplified by using the ```emap()``` macro as shown below.
 
 **Note:** If building an application with mingw there can be a type ambiguity issue when using ```long``` in an entity, simply
-using an ```int64_t``` instead resolves this issue.
+using an ```int64_t``` instead resolves this problem.
 
 Describing the entity
 ---------------------
