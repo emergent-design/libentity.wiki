@@ -8,7 +8,7 @@ To reference the headers in your code
 
 Required build option (clang/g++):
 ```
--std=c++11
+-std=c++14
 ```
 
 Using libentity
